@@ -1,0 +1,36 @@
+# Deep Learning
+torch
+torchvision
+tensorflow
+keras
+
+# Data Processing
+numpy
+pandas
+Pillow
+opencv-python==4.8.0.74
+
+# ML Pipeline
+scikit-learn
+
+# MLOps
+mlflow
+
+# Web Framework
+flask
+flask-cors
+waitress
+gunicorn
+
+# Utilities
+python-dotenv
+tqdm
+matplotlib
+nltk
+
+# Testing
+pytest
+pytest-cov
+
+# Monitoring
+prometheus-client
