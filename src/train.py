@@ -12,10 +12,21 @@ from config import (
     MLFLOW_TRACKING_URI, MLFLOW_EXPERIMENT_NAME,
     BATCH_SIZE, EPOCHS, LEARNING_RATE
 )
+
 from data_preprocessing import CaptionPreprocessor, create_data_splits
 from feature_extraction import FeatureExtractor
 from model import ImageCaptioningModel
 
+import tensorflow as tf
+from tensorflow.keras import mixed_precision
+
+# 1️⃣ Detect GPU and enable mixed precision
+gpus = tf.config.list_physical_devices('GPU')
+if gpus:
+    print(f" GPU detected: {gpus}")
+    mixed_precision.set_global_policy("mixed_float16")
+else:
+    print(" No GPU found — running on CPU (expect slower training).")
 
 def create_data_generator(image_ids, captions_dict, features_dict, 
                           preprocessor, max_length, batch_size=32):
@@ -61,7 +72,7 @@ def create_data_generator(image_ids, captions_dict, features_dict,
                     # Yield batch when ready
                     if len(X_images_batch) >= batch_size:
                         yield (
-                            [np.array(X_images_batch), np.array(X_captions_batch)],
+                            (np.array(X_images_batch), np.array(X_captions_batch)),
                             np.array(y_batch)
                         )
                         X_images_batch = []

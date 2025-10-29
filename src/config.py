@@ -17,8 +17,8 @@ MLRUNS_DIR.mkdir(exist_ok=True)
 
 # Model parameters
 IMAGE_SIZE = (224, 224)
-EMBEDDING_DIM = 256
-LSTM_UNITS = 512
+EMBEDDING_DIM = 128
+LSTM_UNITS = 256
 VOCAB_SIZE = 5000
 MAX_CAPTION_LENGTH = 40
 DENSE_DIM = 512
@@ -34,8 +34,11 @@ TEST_SPLIT = 0.1
 FEATURE_EXTRACTION_MODEL = "ResNet50"  # Options: ResNet50, VGG16, InceptionV3
 
 # MLflow configuration
-MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5001")
+# MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5001")
+# MLFLOW_EXPERIMENT_NAME = "image-captioning-experiment"
+MLFLOW_TRACKING_URI = "file:./mlruns"
 MLFLOW_EXPERIMENT_NAME = "image-captioning-experiment"
+
 
 # Flask configuration
 FLASK_HOST = "0.0.0.0"
